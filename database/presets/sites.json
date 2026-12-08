@@ -1,5 +1,5 @@
 {
-  "_comment": "Site presets used by `php artisan thingsboard:setup` and `php artisan licor:setup` to create or link sites on a fresh installation. This is deployment data, not code: edit it, or pass another file with --presets=path. Nothing here is needed once a site exists; everything can also be set per site in Admin > Sites > Edit, and new sources can be linked from Admin > Data sources. Source: the partners' 'Sensor Set Up and Parameters' document (The Gambia); IPR Katibougou (Mali) has no sensor locations yet. 'match' finds an existing site whose name contains it.",
+  "_comment": "Site presets used by `php artisan thingsboard:setup` and `php artisan licor:setup` to create or link sites on a fresh installation. This is deployment data, not code: edit it, or pass another file with --presets=path. Nothing here is needed once a site exists; everything can also be set per site in Admin > Sites > Edit, and new sources can be linked from Admin > Data sources. Source: the partners' 'Sensor Set Up and Parameters' document (The Gambia); for IPR Katibougou (Mali), Fraunhofer's annotated installation pictures (December 2026): six tripods, under the panels and between the rows of the 30, 40 and 60 % ground-coverage blocks, plus the reference station. 'match' finds an existing site whose name contains it.",
   "sites": [
     {
       "name": "University of The Gambia",
@@ -79,9 +79,36 @@
       "name": "IPR Katibougou",
       "match": "IPR",
       "country": "Mali",
+      "latitude": 12.9158,
+      "longitude": -7.5328,
       "thingsboard_prefix": "IPR",
       "tank_count": 1,
-      "licor_device_serial": "22225708"
+      "licor_device_serial": "22225708",
+      "licor_locations": {
+        "22260525": "Reference",
+        "21903797": "Reference",
+        "22261678": "Reference",
+        "22177315": "Reference",
+        "22222752": "Reference",
+        "22226373": "Under PV 30%",
+        "22226389": "Under PV 30%",
+        "22261680": "Under PV 30%",
+        "22226370": "Between PV 30%",
+        "22226382": "Between PV 30%",
+        "22261676": "Between PV 30%",
+        "22226375": "Under PV 40%",
+        "22226383": "Under PV 40%",
+        "22261677": "Under PV 40%",
+        "22226369": "Between PV 40%",
+        "22226380": "Between PV 40%",
+        "22261679": "Between PV 40%",
+        "22226371": "Under PV 60%",
+        "22226390": "Under PV 60%",
+        "22261675": "Under PV 60%",
+        "22219773": "Between PV 60%",
+        "22226381": "Between PV 60%",
+        "22261674": "Between PV 60%"
+      }
     }
   ]
 }
