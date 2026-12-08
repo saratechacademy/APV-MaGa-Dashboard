@@ -342,6 +342,25 @@ class LicorSyncTest extends TestCase
         $this->assertSame(9, $agri->parameters()->count());
     }
 
+    public function test_setup_locates_existing_sensors_even_when_thingsboard_setup_stored_the_locations_first(): void
+    {
+        $site = Site::factory()->create(['name' => 'IPR Katibougou', 'status' => 'active']);
+        $site->forceFill(['licor_device_serial' => '22225708'])->save();
+        $this->fakeLicor(['22226373-1' => ['Wind Speed', $this->minutes('11:30', '11:55', fn () => 2)]], '22225708');
+        $this->artisan('licor:sync')->assertSuccessful();
+        $this->assertSame('Wind speed – 22226373', SiteParameter::where('slug', 'licor_22226373_1')->value('name'));
+
+        // thingsboard:setup ran first and stored the preset's locations.
+        SitePresets::fill($site, collect(SitePresets::load())->firstWhere('licor_device_serial', '22225708'));
+        $site->save();
+
+        $this->artisan('licor:setup')->assertSuccessful();
+
+        $wind = SiteParameter::where('slug', 'licor_22226373_1')->first();
+        $this->assertSame('Under PV 30% – Wind speed', $wind->name);
+        $this->assertSame('under_pv', $wind->zone);
+    }
+
     public function test_history_is_fetched_day_by_day_from_a_date_keeping_what_is_stored(): void
     {
         $site = $this->makeSite();

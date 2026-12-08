@@ -83,9 +83,11 @@ class LicorSetup extends Command
             $site->save();
             $linked++;
 
-            // Sensors the file locates that the site did not know yet: their
-            // existing parameters are renamed and regrouped now.
-            if (($site->licor_locations ?? []) != $previousLocations) {
+            // Existing parameters follow the site's locations: renamed and
+            // regrouped now. Always, not only when this run added locations:
+            // thingsboard:setup fills the same preset and may have stored them
+            // first. Parameters already in place are left untouched.
+            if (filled($site->licor_locations)) {
                 (new LicorSync(LicorClient::fromConfig()))->applyLocations($site, $previousLocations);
             }
 
